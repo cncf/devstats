@@ -126,6 +126,8 @@ else
   DBLOGS_PRED="dt > now() - interval '${DBLOGS_HOURS} hours'"
   DBLOGS_DESC="last ${DBLOGS_HOURS}h"
 fi
+# import_affs lists what an import changed: logins and company names, never errors (a login can be 'errordeveloper')
+AFFS_CHANGES_PRED="(msg like 'Added actor: %' or msg like 'Updated actor: %' or msg like 'Added company: %' or msg like 'Removed company: %' or msg like 'Changed affiliations: %')"
 DUR_FLEET_MULT="${DUR_FLEET_MULT:-5}"
 IMPORT_AFFS_WARN="${IMPORT_AFFS_WARN:-27}"
 EVENT_ID_BAND_EPOCH="${EVENT_ID_BAND_EPOCH:-2026-09-20 00:00:00}"
@@ -824,6 +826,7 @@ if run_section dblogs; then
       echo "  select proj, prog, dt, run_dt, msg,"
       echo "    case"
       echo "      when msg like 'changed issue title:%' then null"  # ghapi2db echoes user-authored titles (may contain 'context deadline exceeded', 'error', ...)
+      echo "      when prog = 'import_affs' and ${AFFS_CHANGES_PRED} then null"
       # ghapi2db: a repository renamed on GitHub to a name the project does not track (listed per repository below);
       # columns: a series table at its column slots threshold that could not be rebuilt (the reason may quote a PG error)
       echo "      when msg like '%WARNING: repo % was renamed to % which is not tracked by project %' then 'repo_renamed'"
@@ -1000,7 +1003,7 @@ if run_section dblogs; then
     {
       echo "psql -U $PG_USER -d devstats -tA -F'|' <<'SQL'"
       echo "select coalesce(extract(epoch from now() - max(dt))::bigint, -1),"
-      echo "       count(*) filter (where msg ilike '%error%' and msg not ilike '%0 errors%' and ${DBLOGS_PRED})"
+      echo "       count(*) filter (where msg ilike '%error%' and msg not ilike '%0 errors%' and not ${AFFS_CHANGES_PRED} and ${DBLOGS_PRED})"
       echo "from gha_logs where prog = 'import_affs';"
       echo "SQL"
     } | pg_script "$st" "$p" > "$f3" || true
