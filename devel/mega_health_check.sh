@@ -6,7 +6,8 @@
 # last job of every CronJob - catches "Completed but with errors inside"), per-project sync freshness vs each
 # CronJob's own schedule, sevents_h dashboard coverage, dice (sync_probabilty) skips, affiliations (shared import +
 # per-project monthly), flags/locks/1600-column-slots (via devel/devstats-flags-report.sh), Patroni/PostgreSQL
-# replication/WAL/connections, PV/PVC placement + storage, git clones presence per project PVC, per-node system
+# replication/WAL/connections/vacuum blockers (transaction ID age, long transactions, forgotten sessions and their
+# temporary tables), PV/PVC placement + storage, git clones presence per project PVC, per-node system
 # stats over ssh (disk/inodes/mem/PSI pressures/OOM/failed units/NTP/clock skew/network bandwidth/btrfs device
 # errors + recompress cron freshness/load), all ingress hosts HTTPS liveness (grafanas/statics/API/backups page),
 # DevStats API Health endpoint, backups presence+freshness (nginx backups page), TLS cert expiries + stuck ACME
@@ -18,7 +19,8 @@
 #
 # Usage (from the devstats repo root, e.g. on the FreeBSD host):
 #   ./devel/mega_health_check.sh                 # report only detected issues + summary
-#   VERBOSE=1 ./devel/mega_health_check.sh       # also report everything probed (OK lines)
+#   VERBOSE=1 ./devel/mega_health_check.sh       # also report everything probed (OK lines) and list every ghapi2db
+#                                                # repository rename (dblogs section; only their counts otherwise)
 #   DEBUG=1 ./devel/mega_health_check.sh         # VERBOSE + keep raw outputs in artifacts dir + xtrace log
 #
 # Scope/filtering:
@@ -44,6 +46,14 @@
 #   PSI_CPU_WARN=40 PSI_MEM_WARN=5 PSI_IO_WARN=40   avg60 "some" PSI thresholds
 #   LAG_WARN_MB=512           replication/patroni lag               WAL_WARN_GB=64   pg_wal size
 #   CONN_WARN_PCT=80          connections vs max_connections        SKEW_WARN=5      clock skew seconds
+#   XID_AGE_MARGIN_M=20 XID_AGE_CRIT_M=1000   transaction ID age (millions) of the oldest database: WARN when above
+#                             autovacuum_freeze_max_age + margin (autovacuum is not freezing it), CRIT when above crit
+#   XACT_WARN_HOURS=24        WARN when a transaction is open longer than this (vacuum cannot clean up behind it)
+#   OLD_SESSION_DAYS=1 TEMP_WARN_DAYS=7   NOTE for sessions older than the first value that were started inside the
+#                             database pod (local socket; a forgotten 'kubectl exec ... psql', not postgres_fdw) or
+#                             own temporary tables (autovacuum cannot freeze them): WARN if older than the second
+#   PG_SUPERUSER=postgres     role of these probes inside the primary pod (read-only session; it sees the sessions of
+#                             every role, PG_USER only its own - the fallback when PG_SUPERUSER cannot connect)
 #   RESTARTS_WARN=50          container restarts                    HTTP_TIMEOUT=15  per-request curl timeout
 #   RECOMPRESS_MAX_DAYS=35    max age of last btrfs-recompress run
 #   DBLOGS_HOURS=all          gha_logs scan window for dblogs+durations sections: 'all' (default) = every retained
@@ -112,12 +122,18 @@ PSI_IO_WARN="${PSI_IO_WARN:-40}"
 LAG_WARN_MB="${LAG_WARN_MB:-512}"
 WAL_WARN_GB="${WAL_WARN_GB:-64}"
 CONN_WARN_PCT="${CONN_WARN_PCT:-80}"
+XID_AGE_MARGIN_M="${XID_AGE_MARGIN_M:-20}"
+XID_AGE_CRIT_M="${XID_AGE_CRIT_M:-1000}"
+XACT_WARN_HOURS="${XACT_WARN_HOURS:-24}"
+OLD_SESSION_DAYS="${OLD_SESSION_DAYS:-1}"
+TEMP_WARN_DAYS="${TEMP_WARN_DAYS:-7}"
 SKEW_WARN="${SKEW_WARN:-5}"
 RESTARTS_WARN="${RESTARTS_WARN:-50}"
 HTTP_TIMEOUT="${HTTP_TIMEOUT:-15}"
 RECOMPRESS_MAX_DAYS="${RECOMPRESS_MAX_DAYS:-35}"
 PG_CONTAINER="${PG_CONTAINER:-devstats-postgres}"
 PG_USER="${PG_USER:-gha_admin}"
+PG_SUPERUSER="${PG_SUPERUSER:-postgres}"
 DBLOGS_HOURS="${DBLOGS_HOURS:-all}"
 if [ "$DBLOGS_HOURS" = "all" ] || [ "$DBLOGS_HOURS" = "0" ]; then
   DBLOGS_PRED="true"           # gha_logs has its own retention - scan everything it still holds
@@ -220,6 +236,7 @@ sfmt() {  # seconds -> human duration (12s / 34m56s / 5h21m)
   elif [ "$s" -ge 60 ]; then echo "$((s/60))m$((s%60))s"
   else echo "${s}s"; fi
 }
+dfmt() { local s=${1:-0}; if [ "$s" -ge 172800 ]; then hfmt $((s/3600)); else sfmt "$s"; fi; }  # seconds -> 95d20h from 2 days on
 
 # ctx <stage> -> kubectl context args (falls back to current context if named context is absent)
 ctx() {
@@ -962,8 +979,14 @@ if run_section dblogs; then
         n_ren_gone=$((n_ren_gone+1)); ren_gone="$ren_gone $rproj: $rold -> $rnew (last seen $rlast);"
       fi
     done < "$f1r"
-    [ "$n_ren_active" -gt 0 ] && warn "[$st] ghapi2db: $n_ren_active repository rename(s) to a name the project configuration does not track (data is stored under the new name, gha2db does not ingest it: cover or exclude it in projects.yaml):$ren_active"
-    [ "$n_ren_gone" -gt 0 ] && note "[$st] ghapi2db: $n_ren_gone repository rename warning(s) seen earlier are gone from the project's latest sync (configuration updated):$ren_gone"
+    # one entry per rename makes both lists very long: they are printed only with VERBOSE=1 (DEBUG=1 sets it)
+    if [ "$VERBOSE" = "1" ]; then
+      ren_active=":$ren_active"; ren_gone=":$ren_gone"
+    else
+      ren_active="; VERBOSE=1 ONLY=dblogs lists them"; ren_gone="$ren_active"
+    fi
+    [ "$n_ren_active" -gt 0 ] && warn "[$st] ghapi2db: $n_ren_active repository rename(s) to a name the project configuration does not track (data is stored under the new name, gha2db does not ingest it: cover or exclude it in projects.yaml)$ren_active"
+    [ "$n_ren_gone" -gt 0 ] && note "[$st] ghapi2db: $n_ren_gone repository rename warning(s) seen earlier are gone from the project's latest sync (configuration updated)$ren_gone"
     [ "$n_ren_active" -eq 0 ] && [ "$n_ren_gone" -eq 0 ] && ok "[$st] ghapi2db: no untracked repository renames reported ($DBLOGS_DESC)"
     # devstats DB gha_computed flags/locks ages
     f2="$TMPD/dblogs-computed-$st.txt"
@@ -1324,7 +1347,7 @@ fi
 
 # ----------------------------------------------------------------------------------------------------- patroni -----
 if run_section patroni; then
-  section patroni "patroni cluster, replication, slots, WAL, connections, long queries"
+  section patroni "patroni cluster, replication, slots, WAL, connections, long queries, vacuum blockers"
   for st in $STAGES; do
     p="${PRIMARY[$st]:-$(primary_pod "$st")}"
     [ -z "$p" ] && { crit "[$st] no primary pod"; continue; }
@@ -1386,6 +1409,77 @@ if run_section patroni; then
         uptime) ok "[$st] postgres uptime $(hfmt $(( ${a:-0} / 3600 )))";;
       esac
     done < "$TMPD/pg-$st.txt"
+    # Vacuum blockers (read-only, second in-pod pass): what keeps autovacuum from freezing and cleaning up. A session
+    # forgotten inside the database pod once did that to a whole stage for two months and no probe saw it. The pass
+    # runs as $PG_SUPERUSER, which sees the sessions of every role ($PG_USER sees only its own; it is the fallback).
+    # Temporary tables are looked up only in databases that have a session older than OLD_SESSION_DAYS: schema
+    # pg_temp_N belongs to the backend pg_stat_get_backend_pid(N). Sessions on the local socket are those started
+    # inside the pod, except postgres_fdw ones: the foreign tables of the shared affiliations database use that socket.
+    {
+      echo "export PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=60000 -c lock_timeout=5000 -c idle_session_timeout=60000'"
+      echo "u='$PG_SUPERUSER'"
+      echo "timeout 60 psql -X -U \"\$u\" -d postgres -tAc 'select 1' >/dev/null 2>&1 </dev/null || u='$PG_USER'"
+      echo "timeout 120 psql -X -v ON_ERROR_STOP=1 -U \"\$u\" -d postgres -tA <<'SQL'"
+      echo "select 'who|'||current_user||'|'||case when pg_has_role(current_user, 'pg_read_all_stats', 'USAGE') then 't' else 'f' end;"
+      echo "select 'xid|'||current_setting('autovacuum_freeze_max_age')||'|'||max(age(datfrozenxid))||'|'||(select datname from pg_database order by age(datfrozenxid) desc, datname limit 1)||'|'||count(*) filter (where age(datfrozenxid) > current_setting('autovacuum_freeze_max_age')::bigint)||'|'||count(*) from pg_database;"
+      echo "select 'xact|'||count(*) over ()||'|'||extract(epoch from now()-xact_start)::bigint||'|'||pid||'|'||coalesce(datname,'')||'|'||coalesce(usename,'')||'|'||left(translate(coalesce(application_name,''),'|','/'),40)||'|'||coalesce(state,'') from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid() and xact_start < now() - interval '$XACT_WARN_HOURS hours' order by xact_start, pid limit 1;"
+      echo "select 'local|'||count(*) over ()||'|'||extract(epoch from now()-backend_start)::bigint||'|'||pid||'|'||coalesce(datname,'')||'|'||coalesce(usename,'')||'|'||left(translate(coalesce(application_name,''),'|','/'),40)||'|'||coalesce(state,'')||'|'||coalesce(extract(epoch from now()-state_change)::bigint,0) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid() and client_addr is null and application_name is distinct from 'postgres_fdw' and backend_start < now() - interval '$OLD_SESSION_DAYS days' order by backend_start, pid limit 1;"
+      echo "SQL"
+      echo "echo \"rc|\$?\""
+      echo "n=0; bad=0"
+      echo "for db in \$(timeout 60 psql -X -U \"\$u\" -d postgres -tAc \"select distinct datname from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid() and datname is not null and backend_start < now() - interval '$OLD_SESSION_DAYS days' order by 1 limit 50\" 2>/dev/null </dev/null); do"
+      echo "  n=\$((n+1))"
+      echo "  timeout 120 psql -X -v ON_ERROR_STOP=1 -U \"\$u\" -d \"\$db\" -tA <<'SQL' || bad=\$((bad+1))"
+      echo "select 'temp|'||current_database()||'|'||a.pid||'|'||coalesce(a.usename,'')||'|'||left(translate(coalesce(a.application_name,''),'|','/'),40)||'|'||extract(epoch from now()-a.backend_start)::bigint||'|'||count(*)||'|'||coalesce(sum(pg_total_relation_size(c.oid)),0)||'|'||max(age(c.relfrozenxid))||'|'||case when a.backend_start < now() - interval '$TEMP_WARN_DAYS days' then 'w' else 'n' end"
+      echo "from pg_class c join pg_namespace n on n.oid = c.relnamespace"
+      echo "join pg_stat_activity a on a.pid = pg_stat_get_backend_pid(substring(n.nspname from '^pg_temp_([0-9]{1,9})\$')::int) and a.datname = current_database()"
+      echo "where c.relkind = 'r' and c.relpersistence = 't' and a.backend_start < now() - interval '$OLD_SESSION_DAYS days'"
+      echo "group by a.pid, a.usename, a.application_name, a.backend_start order by a.backend_start, a.pid;"
+      echo "SQL"
+      echo "done"
+      echo "echo \"tempdone|\$n|\$bad\""
+    } | pg_script "$st" "$p" > "$TMPD/pgvac-$st.txt"
+    vb_who=""; vb_rc=""; vb_xid=0; vb_xact=0; vb_local=0; vb_temp=0; vb_dbs=""; vb_bad=0
+    while IFS='|' read -r tag v1 v2 v3 v4 v5 v6 v7 v8 v9; do
+      case "$tag" in
+        who)
+          vb_who="$v1"
+          [ "$v2" = "t" ] || note "[$st] vacuum blockers probed as role $v1, which does not see the sessions of other roles (PG_SUPERUSER=$PG_SUPERUSER, pod $p)";;
+        rc) vb_rc="$v1";;
+        xid)  # limit | max age | its database | databases above the limit | databases
+          [[ "${v1:-}" =~ ^[0-9]+$ && "${v2:-}" =~ ^[0-9]+$ && "$XID_AGE_MARGIN_M" =~ ^-?[0-9]+$ && "$XID_AGE_CRIT_M" =~ ^[0-9]+$ ]] || continue
+          vb_xid=1
+          if [ "$v2" -ge $((XID_AGE_CRIT_M * 1000000)) ]; then
+            crit "[$st] transaction ID age $((v2 / 1000000))M in database $v3 ($v4 of $v5 databases above autovacuum_freeze_max_age $((v1 / 1000000))M): PostgreSQL refuses writes near 2147M - unblock vacuum now (old sessions, their temporary tables, long transactions)"
+          elif [ "$v2" -ge $((v1 + XID_AGE_MARGIN_M * 1000000)) ]; then
+            warn "[$st] transaction ID age $((v2 / 1000000))M in database $v3, $v4 of $v5 databases above autovacuum_freeze_max_age ($((v1 / 1000000))M): autovacuum is not freezing them - look for an old session, its temporary tables or a long transaction"
+          else ok "[$st] transaction ID age: max $((v2 / 1000000))M ($v3), $v4 of $v5 databases above autovacuum_freeze_max_age ($((v1 / 1000000))M)"; fi;;
+        xact)  # count | seconds of the oldest | pid | database | role | application | state
+          [[ "${v2:-}" =~ ^[0-9]+$ ]] || continue
+          vb_xact=1
+          warn "[$st] $v1 transaction(s) open longer than ${XACT_WARN_HOURS}h (vacuum cannot clean up behind them): the oldest for $(dfmt "$v2"), pid $v3 (role $v5, application '$v6', database $v4, $v7)";;
+        local)  # count | age of the oldest (seconds) | pid | database | role | application | state | seconds in that state
+          [[ "${v2:-}" =~ ^[0-9]+$ && "${v8:-}" =~ ^[0-9]+$ ]] || continue
+          vb_local=1
+          note "[$st] $v1 session(s) started inside the database pod more than ${OLD_SESSION_DAYS}d ago (a forgotten 'kubectl exec ... psql'?): the oldest $(dfmt "$v2") ago, pid $v3 (role $v5, application '$v6', database $v4, $v7 for $(dfmt "$v8"))";;
+        temp)  # database | pid | role | application | session age (seconds) | tables | bytes | max transaction ID age | w/n
+          [[ "${v5:-}" =~ ^[0-9]+$ && "${v7:-}" =~ ^[0-9]+$ && "${v8:-}" =~ ^[0-9]+$ ]] || continue
+          vb_temp=1
+          vb_msg="[$st] session pid $v2 (role $v3, application '$v4', started $(dfmt "$v5") ago) owns $v6 temporary table(s) in database $v1 ($((v7 / 1048576))MB, transaction ID age $((v8 / 1000000))M): autovacuum cannot freeze them, so they hold back the transaction ID age of the database"
+          if [ "$v9" = "w" ]; then warn "$vb_msg"; else note "$vb_msg"; fi;;
+        tempdone) vb_dbs="$v1"; [[ "${v2:-}" =~ ^[0-9]+$ ]] && vb_bad="$v2";;
+      esac
+    done < "$TMPD/pgvac-$st.txt"
+    if [ -z "$vb_who" ]; then
+      note "[$st] vacuum blockers not probed: no answer from psql as $PG_SUPERUSER or $PG_USER in pod $p"
+    elif [ "$vb_rc" != "0" ] || [ "$vb_xid" = "0" ] || [ -z "$vb_dbs" ] || [ "$vb_bad" != "0" ]; then
+      [ "$vb_xid" = "1" ] && vb_msg="read" || vb_msg="not read"
+      note "[$st] vacuum blockers only partly probed as role $vb_who: transaction ID age $vb_msg, session queries exit ${vb_rc:-unknown}, temporary tables unreadable in $vb_bad of ${vb_dbs:-unknown} database(s) with old sessions"
+    else
+      [ "$vb_xact" = "0" ] && ok "[$st] no transaction open longer than ${XACT_WARN_HOURS}h"
+      [ "$vb_local" = "0" ] && ok "[$st] no session started inside the database pod more than ${OLD_SESSION_DAYS}d ago"
+      [ "$vb_temp" = "0" ] && ok "[$st] no session older than ${OLD_SESSION_DAYS}d owns temporary tables ($vb_dbs database(s) with such sessions checked)"
+    fi
   done
 fi
 
