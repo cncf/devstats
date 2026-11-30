@@ -44,7 +44,8 @@
 #   DF_WARN=80 DF_CRIT=90     disk usage % thresholds               INODE_WARN=80
 #   MEM_WARN=90               node mem usage %                      PODS_MAX=200 PODS_MIN=1  pods per node
 #   PSI_CPU_WARN=40 PSI_MEM_WARN=5 PSI_IO_WARN=40   avg60 "some" PSI thresholds
-#   LAG_WARN_MB=512           replication/patroni lag               WAL_WARN_GB=64   pg_wal size
+#   LAG_WARN_MB=512           replication/patroni lag               WAL_WARN_GB=auto pg_wal size in GB; auto = what
+#                             the server may keep by its own configuration: wal_keep_size + max_wal_size
 #   CONN_WARN_PCT=80          connections vs max_connections        SKEW_WARN=5      clock skew seconds
 #   XID_AGE_MARGIN_M=20 XID_AGE_CRIT_M=1000   transaction ID age (millions) of the oldest database: WARN when above
 #                             autovacuum_freeze_max_age + margin (autovacuum is not freezing it), CRIT when above crit
@@ -52,8 +53,9 @@
 #   OLD_SESSION_DAYS=1 TEMP_WARN_DAYS=7   NOTE for sessions older than the first value that were started inside the
 #                             database pod (local socket; a forgotten 'kubectl exec ... psql', not postgres_fdw) or
 #                             own temporary tables (autovacuum cannot freeze them): WARN if older than the second
-#   PG_SUPERUSER=postgres     role of these probes inside the primary pod (read-only session; it sees the sessions of
-#                             every role, PG_USER only its own - the fallback when PG_SUPERUSER cannot connect)
+#   PG_SUPERUSER=postgres     role of the PostgreSQL passes of section patroni inside the primary pod (read-only
+#                             sessions): it can read replication details, the WAL directory and the sessions of
+#                             every role; PG_USER cannot - it is only the fallback when PG_SUPERUSER cannot connect
 #   RESTARTS_WARN=50          container restarts                    HTTP_TIMEOUT=15  per-request curl timeout
 #   RECOMPRESS_MAX_DAYS=35    max age of last btrfs-recompress run
 #   DBLOGS_HOURS=all          gha_logs scan window for dblogs+durations sections: 'all' (default) = every retained
@@ -120,7 +122,7 @@ PSI_CPU_WARN="${PSI_CPU_WARN:-40}"
 PSI_MEM_WARN="${PSI_MEM_WARN:-5}"
 PSI_IO_WARN="${PSI_IO_WARN:-40}"
 LAG_WARN_MB="${LAG_WARN_MB:-512}"
-WAL_WARN_GB="${WAL_WARN_GB:-64}"
+WAL_WARN_GB="${WAL_WARN_GB:-auto}"
 CONN_WARN_PCT="${CONN_WARN_PCT:-80}"
 XID_AGE_MARGIN_M="${XID_AGE_MARGIN_M:-20}"
 XID_AGE_CRIT_M="${XID_AGE_CRIT_M:-1000}"
@@ -1373,18 +1375,24 @@ if run_section patroni; then
       tls="$(grep '^|' "$TMPD/patroni-$st.txt" | grep -v Member | awk -F'|' '{gsub(/ /,"",$6); if ($6 != "") print $6}' | sort -u | wc -l | tr -d ' ')"
       [ "$tls" = "1" ] && ok "[$st] single timeline across members" || warn "[$st] multiple patroni timelines: $tls"
     fi
-    # PG internals (read-only, single in-pod pass)
+    # PG internals (read-only, single in-pod pass) as $PG_SUPERUSER: $PG_USER, the fallback, has no right to read
+    # replication details, the WAL directory or the sessions of other roles (no repl and wal rows, autovac always 0).
+    # The long row counts client sessions only: seen by a superuser, the WAL senders are active since they connected.
     {
-      echo "psql -U $PG_USER -d postgres -tA <<'SQL'"
+      echo "export PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=60000 -c lock_timeout=5000 -c idle_session_timeout=60000'"
+      echo "u='$PG_SUPERUSER'"
+      echo "timeout 60 psql -X -U \"\$u\" -d postgres -tAc 'select 1' >/dev/null 2>&1 </dev/null || u='$PG_USER'"
+      echo "timeout 120 psql -X -U \"\$u\" -d postgres -tA <<'SQL'"
       echo "select 'repl|'||coalesce(client_addr::text,'?')||'|'||state||'|'||coalesce(sync_state,'')||'|'||coalesce(pg_wal_lsn_diff(pg_current_wal_lsn(),replay_lsn)::bigint,0) from pg_stat_replication;"
       echo "select 'slot|'||slot_name||'|'||active::text||'|'||coalesce(pg_wal_lsn_diff(pg_current_wal_lsn(),restart_lsn)::bigint,0) from pg_replication_slots;"
-      echo "select 'wal|'||count(*)||'|'||coalesce(sum(size),0) from pg_ls_waldir() where name ~ '^[0-9A-F]{24}\$';"
+      echo "select 'wal|'||count(*)||'|'||coalesce(sum(size),0)||'|'||(pg_size_bytes(current_setting('wal_keep_size'))+pg_size_bytes(current_setting('max_wal_size'))) from pg_ls_waldir() where name ~ '^[0-9A-F]{24}\$';"
       echo "select 'conn|'||count(*)||'|'||current_setting('max_connections') from pg_stat_activity;"
-      echo "select 'long|'||count(*) from pg_stat_activity where state='active' and now()-query_start > interval '2 hours' and query not ilike 'autovacuum:%';"
-      echo "select 'autovac|'||count(*) from pg_stat_activity where query ilike 'autovacuum:%';"
+      echo "select 'long|'||count(*) from pg_stat_activity where backend_type='client backend' and state='active' and now()-query_start > interval '2 hours' and query not ilike 'autovacuum:%';"
+      echo "select 'autovac|'||count(*) from pg_stat_activity where backend_type='autovacuum worker';"
       echo "select 'uptime|'||extract(epoch from now()-pg_postmaster_start_time())::bigint;"
       echo "SQL"
     } | pg_script "$st" "$p" > "$TMPD/pg-$st.txt"
+    pg_wal_seen=0
     while IFS='|' read -r tag a b c d; do
       case "$tag" in
         repl)
@@ -1397,9 +1405,12 @@ if run_section patroni; then
           if [ "$b" = "t" ] || [ "$b" = "true" ]; then
             [ "$mb" -ge $((LAG_WARN_MB*4)) ] && warn "[$st] slot $a retains ${mb}MB WAL" || ok "[$st] slot $a active (retained ${mb}MB)"
           else warn "[$st] replication slot $a INACTIVE (retains ${mb}MB WAL)"; fi;;
-        wal)
-          gb=$(( ${b:-0} / 1073741824 ))
-          [ "$gb" -ge "$WAL_WARN_GB" ] && warn "[$st] pg_wal: $a segments, ${gb}GB (>= ${WAL_WARN_GB}GB)" || ok "[$st] pg_wal: $a segments, ${gb}GB";;
+        wal)  # segments | bytes | wal_keep_size + max_wal_size in bytes: what the server may keep by configuration
+          [[ "${b:-}" =~ ^[0-9]+$ && "${c:-}" =~ ^[0-9]+$ ]] || continue
+          pg_wal_seen=1
+          gb=$(( b / 1073741824 )); wal_lim="$WAL_WARN_GB"; wal_why="WAL_WARN_GB"
+          [[ "$wal_lim" =~ ^[0-9]+$ ]] || { wal_lim=$(( c / 1073741824 )); wal_why="wal_keep_size + max_wal_size"; }
+          [ "$gb" -ge "$wal_lim" ] && warn "[$st] pg_wal: $a segments, ${gb}GB (>= ${wal_lim}GB, $wal_why)" || ok "[$st] pg_wal: $a segments, ${gb}GB (limit ${wal_lim}GB, $wal_why)";;
         conn)
           pct=$(( ${a:-0} * 100 / ${b:-1} ))
           [ "$pct" -ge "$CONN_WARN_PCT" ] && warn "[$st] connections $a/$b (${pct}%)" || ok "[$st] connections $a/$b (${pct}%)";;
@@ -1409,6 +1420,7 @@ if run_section patroni; then
         uptime) ok "[$st] postgres uptime $(hfmt $(( ${a:-0} / 3600 )))";;
       esac
     done < "$TMPD/pg-$st.txt"
+    [ "$pg_wal_seen" = "1" ] || note "[$st] pg_wal size not readable in pod $p as $PG_SUPERUSER or its fallback $PG_USER: replication lag, autovacuum workers and the queries of other roles may be missing too"
     # Vacuum blockers (read-only, second in-pod pass): what keeps autovacuum from freezing and cleaning up. A session
     # forgotten inside the database pod once did that to a whole stage for two months and no probe saw it. The pass
     # runs as $PG_SUPERUSER, which sees the sessions of every role ($PG_USER sees only its own; it is the fallback).
