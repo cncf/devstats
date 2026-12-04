@@ -855,6 +855,11 @@ if run_section dblogs; then
       echo "      when msg like '%There were sync errors%' then 'sync_errors'"
       echo "      when msg like '%Error updating git repos%' then 'git_repos_error'"
       echo "      when msg like '%Error executing ghapi2db%' then 'ghapi2db_error'"
+      # ghapi2db tries a failed GitHub API call again (HTTP 5xx, 401, no answer); a call given up after all tries is
+      # named in the last line of the run (exit status 3), the tries themselves are no problem
+      echo "      when msg like 'ghapi2db: % GitHub API call(s) failed after all retries%' then 'ghapi2db_lost'"
+      echo "      when msg like 'Recovered (%) for % after % retries' or msg like '%: recovered after % retries' then 'ghapi2db_recovered'"
+      echo "      when prog = 'ghapi2db' and (msg like 'Server Error (%' or msg like 'Network error (%' or msg like 'API error (%' or msg like '%: status %, retry %/%' or msg like '%: error: %, retry %/%') then 'ghapi2db_retry'"
       echo "      when msg like '%Error executing reconcile_dbs%' then 'reconcile_dbs_error'"
       echo "      when msg like '%Error running git_commits.sh%' or msg like '%git_commits.sh error%' then 'git_commits_error'"
       echo "      when msg like '%Error committing transaction%' then 'tx_commit_error'"
@@ -916,6 +921,9 @@ if run_section dblogs; then
         sync_errors_guard)        note "[$st] gha_logs: $cntv 'There were sync errors' line(s) from provision/overlap-guard exits (by design: nothing ran), $span; sample: $smp";;
         git_repos_error)          warn "[$st] gha_logs: $cntv git-repos update error(s), $span; sample: $smp";;
         ghapi2db_error)           warn "[$st] gha_logs: $cntv ghapi2db execution error(s), $span; sample: $smp";;
+        ghapi2db_lost)            warn "[$st] gha_logs: $cntv ghapi2db run(s) gave up GitHub API calls after all retries (the run and the sync went on, the data of those calls may be incomplete), $span; sample: $smp";;
+        ghapi2db_recovered)       ok "[$st] gha_logs: $cntv GitHub API call(s) recovered by a ghapi2db retry, $span";;
+        ghapi2db_retry)           ok "[$st] gha_logs: $cntv ghapi2db line(s) about a failed try of a GitHub API call (tried again; calls given up are reported separately), $span";;
         reconcile_dbs_error)      warn "[$st] gha_logs: $cntv reconcile_dbs execution error(s), $span; sample: $smp";;
         git_commits_error)        warn "[$st] gha_logs: $cntv git_commits.sh error(s), $span; sample: $smp";;
         tx_commit_error)          warn "[$st] gha_logs: $cntv transaction commit error(s), $span; sample: $smp";;
