@@ -75,12 +75,12 @@ This file describes how to add new project on the test and production servers.
 ## Update shared Grafana data
 
 - Create static linux binaries tools for things that grafana pods need, execute in Linux (bhyve VM for example) in cncf/devstatscode:rust: `` make grafana-tools `` - this stages them to `` ../devstats-docker-images/rust-bins ``.
-- Create Grafana data for new project(s): `` RUST_BINS=../devstats-docker-images/rust-bins ./devel/create_grafana_shared_data.sh && xz -9 devstats-grafana.tar ``.
+- Create Grafana data for new project(s): `` RUST_BINS=../devstats-docker-images/rust-bins ./devel/create_grafana_shared_data.sh && gzip -9 devstats-grafana.tar `` (the static pods have `gzip`, not `xz`).
 - Besides the dashboards, shared scripts and images the tar ships the DevStats binaries the grafana pods run at start (`replacer`, `sqlitedb`, `runq`): those are the Rust port (`devstatscode/rust`) built as static Linux executables by `../devstats-docker-images/images/build_rust_bins.sh` (needs Docker), the same binaries as in the `-rust` images. `RUST_BINS=/dir` uses already built binaries, `GO=1` the Go ones from `../devstatscode`.
 - When only those binaries changed (not dashboards, images or shared scripts) it is enough to update the shared data as below - no need to recreate grafanas, they pick the binaries up on their next restart.
 - Note that if you added new projects links then you need to copy `grafana/dashboards/*/*.json` for all Grafana instances, not just the new ones - so the old Grafanas will have new links.
-- SFTP it to devstats node: `sftp root@devstats-compute-03`, `mput devstats-grafana.tar`. SSH into that node: `` ssh root@devstats-compute-03 && xz -d devstats-grafana.tar.xz ``, get static pod name: `k get po -n devstats-prod | grep static-prod`, `k get po -n devstats-test | grep static-test`.
-- Copy new grafana data to that pod: `k cp devstats-grafana.tar -n devstats-prod devstats-static-prod-5779c5dd5d-2prpr:/devstats-grafana.tar`, shell into that pod: `k exec -itn devstats-prod devstats-static-prod-5779c5dd5d-2prpr -- bash`.
+- No cluster node is needed for the upload, `kubectl` configured locally is enough. Get static pod name: `k get po -n devstats-prod | grep static-prod`, `k get po -n devstats-test | grep static-test`.
+- Copy new grafana data to that pod: `k cp devstats-grafana.tar.gz -n devstats-prod devstats-static-prod-5779c5dd5d-2prpr:/devstats-grafana.tar.gz`, unpack it there: `k exec -n devstats-prod devstats-static-prod-5779c5dd5d-2prpr -- gzip -d /devstats-grafana.tar.gz`, shell into that pod: `k exec -itn devstats-prod devstats-static-prod-5779c5dd5d-2prpr -- bash`.
 - Update shared grafana files: `` rm -rf /grafana && tar xvf /devstats-grafana.tar && cd /grafana/ && cp -v shared/* /usr/share/nginx/html/backups/grafana/shared/ && cp -v img/* /usr/share/nginx/html/backups/grafana/img/ && echo OK ``.
 - If you want to update all dashboards: `rm -rf /usr/share/nginx/html/backups/grafana/dashboards/ && cp -Rv dashboards/ /usr/share/nginx/html/backups/grafana/dashboards`.
 - Or copy dashboards manually: `` for f in merbridge devspace capsule zot paralus carina ko opcr werf kubescape; do echo $f; cp -Rv dashboards/$f/ /usr/share/nginx/html/backups/grafana/dashboards/$f; done ``.
@@ -89,7 +89,7 @@ This file describes how to add new project on the test and production servers.
 - Do all/everything command: `rm -rf /grafana && tar xf /devstats-grafana.tar && rm -rf /usr/share/nginx/html/backups/grafana && mv /grafana /usr/share/nginx/html/backups/grafana && rm /devstats-grafana.tar && chmod -R ugo+rwx /usr/share/nginx/html/backups/grafana/ && echo 'All OK'`.
 - You need to do this for both `devstats-test` and `devstats-prod`.
 - Per-project data: `` for f in prj1 prj2; do cp -Rv "$f/" "/usr/share/nginx/html/backups/grafana/$f"; cp -Rv "dashboards/$f/" "/usr/share/nginx/html/backups/grafana/dashboards/$f"; done ``.
-- Permissions: `chmod -R ugo+rwx /usr/share/nginx/html/backups/grafana/`, cleanup: `rm -rf devstats-grafana.tar /grafana/`. Also `rm devstats-grafana.tar` locally.
+- Permissions: `chmod -R ugo+rwx /usr/share/nginx/html/backups/grafana/`, cleanup: `rm -rf devstats-grafana.tar /grafana/`. Also `rm devstats-grafana.tar.gz` locally.
 - To get updated Grafana dashboards (saved using browser): `PROD=1 ONLY='clusterpedia opencost aerakimesh curve openfeature kubewarden devstream' ./devel/get_all_sqlite_jsons.sh`.
 - Recreate grafanas: `` cd /data/cncf/devstats-k8s-lf/util/ && rm ~/recreate.log && ITER=1 ./delete_objects.sh po devstats-grafana- &>> ~/recreate.log & ``.
 - Or recreate only selected grafanas: `` cd /data/cncf/devstats-k8s-lf/util/ && rm ~/recreate.log && ITER=1 RE=1 ./delete_objects.sh po 'devstats-grafana-[a-z]' &>> ~/recreate.log & ``.

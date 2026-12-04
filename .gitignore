@@ -68,6 +68,7 @@ sqlite/*.sql
 /todo
 /devstats-grafana.tar
 /devstats-grafana.tar.xz
+/devstats-grafana.tar.gz
 /grafana/replacer
 /grafana/runq
 /grafana/sqlitedb
