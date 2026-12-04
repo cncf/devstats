@@ -2800,6 +2800,15 @@ where
   lower(org_login) in ('matrixhub-ai')
 ;
 
+-- agentregistry
+update
+  gha_repos
+set
+  repo_group = 'agentregistry'
+where
+  lower(org_login) in ('agentregistry-dev')
+;
+
 -- CNCF
 update
   gha_repos

@@ -907,6 +907,9 @@ elif ( [ "$proj" = "tratteria" ] || [ "$proj" = "tokenetes" ] )
   elif [ "$proj" = "matrixhub" ]
   then
     PROJ=matrixhub           PROJDB=matrixhub      PROJREPO="matrixhub-ai/matrixhub"          ORGNAME=MatrixHub         PORT=3342 ICON=matrixhub      GRAFSUFF=matrixhub      GA="-" ./devel/deploy_proj.sh               || exit 47
+  elif [ "$proj" = "agentregistry" ]
+  then
+    PROJ=agentregistry       PROJDB=agentregistry  PROJREPO="agentregistry-dev/agentregistry" ORGNAME=agentregistry     PORT=3343 ICON=agentregistry  GRAFSUFF=agentregistry  GA="-" ./devel/deploy_proj.sh               || exit 48
   elif [ "$proj" = "opencontainers" ]
   then
     PROJ=opencontainers      PROJDB=opencontainers PROJREPO="opencontainers/runc"             ORGNAME=OCI               PORT=3220 ICON="-"            GRAFSUFF=opencontainers GA="-" ./devel/deploy_proj.sh               || exit 32

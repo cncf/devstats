@@ -2467,6 +2467,16 @@
       "keepTime": true,
       "tags": [],
       "targetBlank": true,
+      "title": "agentregistry",
+      "tooltip": "Opens agentregistry projects dashboards",
+      "type": "link",
+      "url": "https://agentregistry.[[hostname]]"
+    },
+    {
+      "icon": "dashboard",
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": true,
       "title": "All CNCF",
       "tooltip": "Opens All CNCF projects dashboards",
       "type": "link",

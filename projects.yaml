@@ -4434,6 +4434,20 @@ projects:
     annotation_regexp: '^v\d+\.\d+\.0$'
     files_skip_pattern: '(^|/)_?(vendor|Godeps|_workspace)/'
     shared_db: allprj
+  agentregistry:
+    order: 269
+    name: 'agentregistry'
+    project_url: 'aregistry.ai'
+    status: Sandbox
+    command_line:
+      - agentregistry-dev
+    start_date: 2025-11-11T00:00:00Z
+    join_date: 2026-09-29T00:00:00Z
+    psql_db: agentregistry
+    main_repo: agentregistry-dev/agentregistry
+    annotation_regexp: '^v\d+\.\d+\.0$'
+    files_skip_pattern: '(^|/)_?(vendor|Godeps|_workspace)/'
+    shared_db: allprj
   opencontainers:
     order: 1200
     name: OCI
@@ -4725,7 +4739,7 @@ projects:
          NVIDIA/OpenShell-Community,kubestellar/hive,kubestellar/supervised-agent,praxis-proxy,\
          ai-runway,agent-substrate,openrl-dev,vmware-tanzu/vm-operator,vm-api,gvisor,\
          agent-substrate-plugins,caipe-io,matrixhub-ai,strimzi-incubator,dapr-sandbox,konveyor-ecosystem,\
-         kubeslice-ent,kairos-community,oscal-compass-demos,flatcar-hub,ai-openshell"
+         kubeslice-ent,kairos-community,oscal-compass-demos,flatcar-hub,ai-openshell,agentregistry-dev"
     hist_command_line:
       - "kubernetes,kubernetes-client,kubernetes-incubator,kubernetes-helm,eraser-dev,\
          kubernetes-graveyard,kubernetes-incubator-retired,kubernetes-sig-testing,kubernetes-providers,\
@@ -4876,7 +4890,7 @@ projects:
          GoogleContainerTools/kpt-functions-catalog,GoogleContainerTools/kpt-functions-sdk,\
          GoogleContainerTools/kpt-samples,containers/desktop,containers/podman-desktop,\
          containers/podman-desktop-catalog,containers/podman-desktop-e2e,\
-         containers/podman-desktop-extension-bootc,\
+         containers/podman-desktop-extension-bootc,agentregistry-dev,\
          containers/podman-desktop-extension-kubernetes-dashboard,\
          containers/podman-desktop-extension-layers-explorer,\
          containers/podman-desktop-extension-minikube,\

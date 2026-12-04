@@ -285,6 +285,7 @@ icontypes=(
   ["gvisor"]="color"
   ["caipe"]="color"
   ["matrixhub"]="color"
+  ["agentregistry"]="color"
   ["jenkins"]="color"
   ["jenkinsx"]="color"
   ["cdevents"]="color"

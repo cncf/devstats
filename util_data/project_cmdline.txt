@@ -1,4 +1,5 @@
 aerakimesh,aeraki-mesh,aeraki-framework
+agentregistry,agentregistry-dev
 agentsubstrate,agent-substrate,agent-substrate-plugins
 agones,agones-dev,googleforgames/agones,googleforgames/agones-site,googleforgames/agones-community,googleforgames/space-agon,googleforgames/global-multiplayer-demo,GoogleCloudPlatform/agones
 airunway,ai-runway,kaito-project/airunway,kaito-project/kubeairunway,Azure/kuberunway,sozercan/kube-foundry
