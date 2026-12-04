@@ -62,6 +62,7 @@ This file describes how to add new project on the test and production servers.
 - Final deploy script is: `./devel/deploy_all.sh`. It should do all deployment automatically on the prod server. Follow all code from this script (eventually run some parts manually, the final version should do full deploy OOTB).
 - If added disabled project, remember to add it to `crontab -e` via `GHA2DB_PROJECTS_OVERRIDE="+new_disabled_project"`.
 - Also add in other devstats repositories, follow `cncf/devstats-helm:ADDING_NEW_PROJECTS.md`.
+- Building and pushing the docker images is described step by step in `cncf/devstats-docker-images:BUILDING_IMAGES.md`.
 - Update `cncf/gitdm` affiliations with [official project maintainers](http://maintainers.cncf.io/).
 - To speedup/slowdown any subcommand processing, you can ssh into pod and create `env.env` file with `GHA2DB_NCPUS=8`.
 - Copy `projects.yaml` to `../devstatscode/`: `` cp projects.yaml ../devstatscode/projects.yaml ``.
