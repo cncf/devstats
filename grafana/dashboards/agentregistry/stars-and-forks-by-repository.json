@@ -45,7 +45,7 @@
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
   "id": 38,
-  "iteration": 1730741185186,
+  "iteration": 1796622043089,
   "links": [],
   "liveNow": false,
   "panels": [
@@ -621,7 +621,7 @@
     ]
   },
   "time": {
-    "from": "now-1y",
+    "from": "now-6M",
     "to": "now"
   },
   "timepicker": {
