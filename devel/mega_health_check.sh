@@ -851,6 +851,10 @@ if run_section dblogs; then
       echo "      when msg like '%WARNING: repo % was renamed to % which is not tracked by project %' then 'repo_renamed'"
       echo "      when msg like '%Warning: cannot compact % table (%' then 'compact_failed'"
       echo "      when msg like '%Compacted % table: % rows, % attribute slots%' then 'compacted'"
+      # gha2db / ghapi2db: commit id columns of a database created with varchar(40) widened to varchar(64) (git
+      # repositories with SHA-256 object ids), or not widened (the reason may quote a PG error)
+      echo "      when msg like '%Warning: cannot widen commit id column(s) of % table to varchar(%' or msg like '%Warning: cannot check the commit id columns:%' then 'commit_ids_not_widened'"
+      echo "      when msg like 'Widened commit id column(s) of % table to varchar(%' then 'commit_ids_widened'"
       echo "      when msg like '%panic:%' or msg like '%fatal error:%' or msg like '%stacktrace:%' or msg like '%Stacktrace:%' or msg like '%Error(time=%' then 'panic'"
       echo "      when msg like '%There were sync errors%' then 'sync_errors'"
       echo "      when msg like '%Error updating git repos%' then 'git_repos_error'"
@@ -954,6 +958,8 @@ if run_section dblogs; then
         repo_renamed)             : ;;  # reported per repository below
         compact_failed)           warn "[$st] gha_logs: $cntv 'cannot compact' line(s): the columns tool could not rebuild a series table that reached its column slots threshold (GHA2DB_COLUMNS_COMPACT_SLOTS), $span; sample: $smp";;
         compacted)                note "[$st] gha_logs: $cntv series table rebuild(s) by the columns tool (column slots threshold reached, dropped slots reclaimed), $span; sample: $smp";;
+        commit_ids_not_widened)   warn "[$st] gha_logs: $cntv 'cannot widen commit id column(s)' line(s): gha2db/ghapi2db could not widen varchar(40) commit id columns to varchar(64), 64 character ids (SHA-256 git repositories) cannot be stored until a later run or util_sql/modify_data_14.sql does it, $span; sample: $smp";;
+        commit_ids_widened)       note "[$st] gha_logs: $cntv commit id column widening(s) to varchar(64) by gha2db/ghapi2db (once per table of a database created before, catalog change only), $span; sample: $smp";;
         go_warning)               note "[$st] gha_logs: $cntv 'Warning:' line(s) (mixed benign classes), $span";;
         git_noise)                ok "[$st] gha_logs: $cntv gitListCommits-failed line(s) (normal git noise), $span";;
         exit_status)              warn "[$st] gha_logs: $cntv 'exit status' line(s), $span; sample: $smp";;

@@ -330,8 +330,8 @@ CREATE TABLE public.gha_pull_requests (
     id bigint NOT NULL,
     event_id bigint NOT NULL,
     user_id bigint NOT NULL,
-    base_sha character varying(40) NOT NULL,
-    head_sha character varying(40) NOT NULL,
+    base_sha character varying(64) NOT NULL,
+    head_sha character varying(64) NOT NULL,
     merged_by_id bigint,
     assignee_id bigint,
     milestone_id bigint,
@@ -344,7 +344,7 @@ CREATE TABLE public.gha_pull_requests (
     updated_at timestamp without time zone NOT NULL,
     closed_at timestamp without time zone,
     merged_at timestamp without time zone,
-    merge_commit_sha character varying(40),
+    merge_commit_sha character varying(64),
     merged boolean,
     mergeable boolean,
     rebaseable boolean,
@@ -528,7 +528,7 @@ ALTER TABLE public.gha_bot_logins OWNER TO gha_admin;
 --
 
 CREATE TABLE public.gha_branches (
-    sha character varying(40) NOT NULL,
+    sha character varying(64) NOT NULL,
     event_id bigint NOT NULL,
     user_id bigint,
     repo_id bigint,
@@ -555,8 +555,8 @@ CREATE TABLE public.gha_comments (
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     user_id bigint NOT NULL,
-    commit_id character varying(40),
-    original_commit_id character varying(40),
+    commit_id character varying(64),
+    original_commit_id character varying(64),
     -- diff_hunk text,
     "position" integer,
     original_position integer,
@@ -582,7 +582,7 @@ ALTER TABLE public.gha_comments OWNER TO gha_admin;
 CREATE TABLE public.gha_reviews (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
-    commit_id character varying(40) NOT NULL,
+    commit_id character varying(64) NOT NULL,
     submitted_at timestamp without time zone NOT NULL,
     author_association text NOT NULL,
     state text NOT NULL,
@@ -605,7 +605,7 @@ ALTER TABLE public.gha_reviews OWNER TO gha_admin;
 --
 
 CREATE TABLE public.gha_commits (
-    sha character varying(40) NOT NULL,
+    sha character varying(64) NOT NULL,
     event_id bigint NOT NULL,
     author_name character varying(160) NOT NULL,
     message text NOT NULL,
@@ -639,7 +639,7 @@ ALTER TABLE public.gha_commits OWNER TO gha_admin;
 --
 
 CREATE TABLE public.gha_commits_files (
-    sha character varying(40) NOT NULL,
+    sha character varying(64) NOT NULL,
     path text NOT NULL,
     size bigint NOT NULL,
     dt timestamp without time zone NOT NULL,
@@ -725,7 +725,7 @@ ALTER TABLE public.gha_events OWNER TO gha_admin;
 --
 
 CREATE TABLE public.gha_events_commits_files (
-    sha character varying(40) NOT NULL,
+    sha character varying(64) NOT NULL,
     event_id bigint NOT NULL,
     path text NOT NULL,
     size bigint NOT NULL,
@@ -916,7 +916,7 @@ ALTER TABLE public.gha_orgs OWNER TO gha_admin;
 --
 
 CREATE TABLE public.gha_pages (
-    sha character varying(40) NOT NULL,
+    sha character varying(64) NOT NULL,
     event_id bigint NOT NULL,
     action character varying(40) NOT NULL,
     title character varying(300) NOT NULL,
@@ -951,8 +951,8 @@ CREATE TABLE public.gha_payloads (
     push_id bigint,
     size integer,
     ref character varying(200),
-    head character varying(40),
-    befor character varying(40),
+    head character varying(64),
+    befor character varying(64),
     action character varying(40),
     issue_id bigint,
     pull_request_id bigint,
@@ -964,7 +964,7 @@ CREATE TABLE public.gha_payloads (
     forkee_id bigint,
     release_id bigint,
     member_id bigint,
-    commit character varying(40),
+    commit character varying(64),
     -- dup_actor_id bigint NOT NULL,
     dup_actor_login character varying(120) NOT NULL,
     dup_repo_id bigint NOT NULL,
@@ -1113,7 +1113,7 @@ ALTER TABLE public.gha_repos_langs OWNER TO gha_admin;
 --
 
 CREATE TABLE public.gha_skip_commits (
-    sha character varying(40) NOT NULL,
+    sha character varying(64) NOT NULL,
     dt timestamp without time zone NOT NULL,
     reason integer NOT NULL
 );
