@@ -828,7 +828,7 @@ elif ( [ "$proj" = "tratteria" ] || [ "$proj" = "tokenetes" ] )
     PROJ=dalec               PROJDB=dalec          PROJREPO="project-dalec/dalec"             ORGNAME=Dalec             PORT=3316 ICON=dalec          GRAFSUFF=dalec          GA="-" ./devel/deploy_proj.sh               || exit 241
   elif [ "$proj" = "openchoreo" ]
   then
-    PROJ=openchoreo          PROJDB=openchoreo     PROJREPO="openchoreo/openchoreo"           ORGNAME=OpenChoreo        PORT=3317 ICON=openchoreo     GRAFSUFF=openchoreo     GA="-" ./devel/deploy_proj.sh               || exit 242
+    PROJ=openchoreo          PROJDB=openchoreo     PROJREPO="openchoreo/openchoreo"           ORGNAME=OpenRiti          PORT=3317 ICON=openchoreo     GRAFSUFF=openchoreo     GA="-" ./devel/deploy_proj.sh               || exit 242
   elif [ "$proj" = "cohdi" ]
   then
     PROJ=cohdi               PROJDB=cohdi          PROJREPO="CoHDI/composable-dra-driver"     ORGNAME=CoHDI             PORT=3318 ICON=cohdi          GRAFSUFF=cohdi          GA="-" ./devel/deploy_proj.sh               || exit 243

@@ -2529,11 +2529,11 @@ where
   or name in ('Azure/dalec')
 ;
 
--- OpenChoreo
+-- OpenRiti
 update
   gha_repos
 set
-  repo_group = 'OpenChoreo'
+  repo_group = 'OpenRiti'
 where
   org_login in ('openchoreo', 'choreo-idp')
 ;

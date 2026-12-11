@@ -4008,7 +4008,7 @@ projects:
     files_skip_pattern: '(^|/)_?(vendor|Godeps|_workspace)/'
   openchoreo:
     order: 242
-    name: OpenChoreo
+    name: OpenRiti
     project_url: 'openchoreo.dev'
     status: Sandbox
     command_line:

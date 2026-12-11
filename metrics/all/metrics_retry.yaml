@@ -139,6 +139,7 @@ metrics:
       vscodekubernetestools: vscodek8stools
       cubefs: chubaofs
       openworkflowspecification: serverlessworkflow
+      openriti: openchoreo
       opengitops: gitopswg
       tokenetes: tratteria
       openpolicyagent: opa
