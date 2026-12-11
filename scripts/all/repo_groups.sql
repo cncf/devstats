@@ -2535,7 +2535,7 @@ update
 set
   repo_group = 'OpenRiti'
 where
-  org_login in ('openchoreo', 'choreo-idp')
+  org_login in ('openchoreo', 'choreo-idp', 'openriti-platform')
 ;
 
 -- CoHDI

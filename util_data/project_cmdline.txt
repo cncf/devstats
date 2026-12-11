@@ -200,7 +200,7 @@ oauth2proxy,oauth2-proxy,pusher/oauth2_proxy
 opa,open-policy-agent
 opcr,opcr-io
 openbmp,OpenBMP
-openchoreo,openchoreo,choreo-idp
+openchoreo,openchoreo,choreo-idp,openriti-platform
 openclustermanagement,open-cluster-management-io
 opencontainers,opencontainers/image-tools,opencontainers/image-spec,opencontainers/runtime-tools,opencontainers/ocitools,opencontainers/runtime-spec,opencontainers/specs,opencontainers/runc
 opencost,opencost

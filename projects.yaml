@@ -4009,12 +4009,12 @@ projects:
   openchoreo:
     order: 242
     name: OpenRiti
-    project_url: 'openchoreo.dev'
+    project_url: 'openriti.dev'
     status: Sandbox
     command_line:
-      - openchoreo
+      - openchoreo,openriti-platform
     hist_command_line:
-      - 'openchoreo,choreo-idp'
+      - 'openchoreo,choreo-idp,openriti-platform'
     start_date: 2025-02-28T00:00:00Z
     join_date: 2026-01-06T00:00:00Z
     psql_db: openchoreo
@@ -4731,7 +4731,7 @@ projects:
          containers/conmon,containers/podman-py,cadence-workflow,kagent-dev,urunc-dev,cozystack,blockstor,\
          kitops-ml,drasi-project,CloudNativeAI,hyperlight-dev,kgateway-dev,bootc-dev,composefs,\
          kubefleet-dev,opentofu,modelpack,oxia-db,cedar-policy,project-dalec,HolmesGPT,\
-         robusta-dev/homebrew-holmesgpt,robusta-dev/holmesgpt-community-toolsets,openchoreo,CoHDI,\
+         robusta-dev/homebrew-holmesgpt,robusta-dev/holmesgpt-community-toolsets,openchoreo,openriti-platform,CoHDI,\
          KubeElasti,kai-scheduler,agones-dev,googleforgames/space-agon,thanos-community,kbind-dev,\
          googleforgames/global-multiplayer-demo,velero-io,vmware-tanzu/velero-plugin-for-vsphere,\
          llm-d,openeverest,nmstate,higress-group,tektoncd,tektoncd-catalog,Apicurio/apicurio-registry,\
@@ -4784,7 +4784,7 @@ projects:
          containers/conmon,containers/podman-py,cadence-workflow,kagent-dev,urunc-dev,cozystack,blockstor,\
          kitops-ml,drasi-project,CloudNativeAI,hyperlight-dev,kgateway-dev,bootc-dev,composefs,\
          kubefleet-dev,opentofu,modelpack,oxia-db,cedar-policy,project-dalec,HolmesGPT,\
-         robusta-dev/homebrew-holmesgpt,robusta-dev/holmesgpt-community-toolsets,openchoreo,CoHDI,\
+         robusta-dev/homebrew-holmesgpt,robusta-dev/holmesgpt-community-toolsets,openchoreo,openriti-platform,CoHDI,\
          KubeElasti,kai-scheduler,agones-dev,googleforgames/space-agon,thanos-community,kbind-dev,\
          googleforgames/global-multiplayer-demo,velero-io,vmware-tanzu/velero-plugin-for-vsphere,llm-d,\
          openeverest,nmstate,higress-group,tektoncd,tektoncd-catalog,Apicurio/apicurio-registry,\

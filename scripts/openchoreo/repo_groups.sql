@@ -29,7 +29,7 @@ where
 update gha_repos set repo_group = alias;
 
 update gha_repos
-set repo_group = 'OpenChoreo', alias = 'OpenChoreo'
+set repo_group = 'OpenRiti', alias = 'OpenRiti'
 where name in (
   'openchoreo/openchoreo',
   'choreo-idp/choreo'

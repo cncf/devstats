@@ -32,6 +32,11 @@ else
   exit 3
 fi
 . ./devel/all_dbs.sh || exit 2
+# test has an allprj database too: a merge target that is not synced, so it is not on the test list
+if ( [ "${kenv}" = "test" ] && [ -z "$ONLY" ] && [[ ! " ${all} " == *" allprj "* ]] )
+then
+  all="${all} allprj"
+fi
 for db in $all
 do
   for sql in $*
