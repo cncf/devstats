@@ -2211,7 +2211,7 @@
       "keepTime": true,
       "tags": [],
       "targetBlank": true,
-      "title": "OpenChoreo",
+      "title": "OpenRiti",
       "tooltip": "Opens openChoreo projects dashboards",
       "type": "link",
       "url": "https://openchoreo.[[hostname]]"
