@@ -859,11 +859,12 @@ if run_section dblogs; then
       echo "      when msg like '%There were sync errors%' then 'sync_errors'"
       echo "      when msg like '%Error updating git repos%' then 'git_repos_error'"
       echo "      when msg like '%Error executing ghapi2db%' then 'ghapi2db_error'"
-      # ghapi2db tries a failed GitHub API call again (HTTP 5xx, 401, no answer); a call given up after all tries is
-      # named in the last line of the run (exit status 3), the tries themselves are no problem
+      # ghapi2db tries a failed GitHub API call again (HTTP 5xx, 401, no answer; an events feed page answered with
+      # 502 or 504 is asked for again in smaller pages); a call given up after all tries is named in the last line of
+      # the run (exit status 3), the tries themselves are no problem
       echo "      when msg like 'ghapi2db: % GitHub API call(s) failed after all retries%' then 'ghapi2db_lost'"
       echo "      when msg like 'Recovered (%) for % after % retries' or msg like '%: recovered after % retries' then 'ghapi2db_recovered'"
-      echo "      when prog = 'ghapi2db' and (msg like 'Server Error (%' or msg like 'Network error (%' or msg like 'API error (%' or msg like '%: status %, retry %/%' or msg like '%: error: %, retry %/%') then 'ghapi2db_retry'"
+      echo "      when prog = 'ghapi2db' and (msg like 'Server Error (%' or msg like 'Network error (%' or msg like 'API error (%' or msg like '%: status %, retry %/%' or msg like '%: error: %, retry %/%' or msg like '%: status %, asking for % events per page') then 'ghapi2db_retry'"
       echo "      when msg like '%Error executing reconcile_dbs%' then 'reconcile_dbs_error'"
       echo "      when msg like '%Error running git_commits.sh%' or msg like '%git_commits.sh error%' then 'git_commits_error'"
       echo "      when msg like '%Error committing transaction%' then 'tx_commit_error'"
