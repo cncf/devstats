@@ -244,174 +244,174 @@ do
   fi
   if [ "$icon" = "servicemeshperformance" ]
   then
-    magick "$HOME/dev/cncf/artwork/archived/servicemeshperformance/icon/smp-light.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 10
+    magick "$HOME/dev/cncf/artwork/archived/servicemeshperformance/icon/smp-light.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 10
     cp "$HOME/dev/cncf/artwork/archived/servicemeshperformance/icon/smp-light.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 11
     continue
   elif [ "$icon" = "meshery" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/meshery/icon/meshery-logo-light.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 14
+    magick "$HOME/dev/cncf/artwork/projects/meshery/icon/meshery-logo-light.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 14
     cp "$HOME/dev/cncf/artwork/projects/meshery/icon/meshery-logo-light.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 15
     continue
   elif [ "$icon" = "wasmcloud" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/wasmcloud/icon/color/wasmcloud.icon_green.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 16
+    magick "$HOME/dev/cncf/artwork/projects/wasmcloud/icon/color/wasmcloud.icon_green.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 16
     cp "$HOME/dev/cncf/artwork/projects/wasmcloud/icon/color/wasmcloud.icon_green.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 17
     continue
   elif [ "$icon" = "k8up" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/k8up/icon/k8up-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 18
+    magick "$HOME/dev/cncf/artwork/projects/k8up/icon/k8up-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 18
     cp "$HOME/dev/cncf/artwork/projects/k8up/icon/k8up-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 19
     continue
   elif [ "$icon" = "openclustermanagement" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/open-cluster-management/icon/color/ocm-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 20
+    magick "$HOME/dev/cncf/artwork/projects/open-cluster-management/icon/color/ocm-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 20
     cp "$HOME/dev/cncf/artwork/projects/open-cluster-management/icon/color/ocm-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 21
     continue
   elif [ "$icon" = "cilium" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/cilium/icon/color/cilium_icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 22
+    magick "$HOME/dev/cncf/artwork/projects/cilium/icon/color/cilium_icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 22
     cp "$HOME/dev/cncf/artwork/projects/cilium/icon/color/cilium_icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 23
     continue
   elif [ "$icon" = "oras" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/oras/horizontal/color/oras-horizontal-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 26
+    magick "$HOME/dev/cncf/artwork/projects/oras/horizontal/color/oras-horizontal-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 26
     cp "$HOME/dev/cncf/artwork/projects/oras/horizontal/color/oras-horizontal-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 27
     continue
   elif [ "$icon" = "fabedge" ]
   then
-    magick "$HOME/dev/cncf/artwork/archived/fabedge/icon/color/fabedge-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 22
+    magick "$HOME/dev/cncf/artwork/archived/fabedge/icon/color/fabedge-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 22
     cp "$HOME/dev/cncf/artwork/archived/fabedge/icon/color/fabedge-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 23
     continue
   elif [ "$icon" = "opencost" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/Opencost_Icon_Color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/Opencost_Icon_Color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/Opencost_Icon_Color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "curve" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/curve_icon_color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/curve_icon_color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/curve_icon_color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "externalsecretsoperator" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/projects/external-secrets-operator/icon/$icontype/eso-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/projects/external-secrets-operator/icon/$icontype/eso-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/projects/external-secrets-operator/icon/$icontype/eso-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "hexa" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/${icon}${dash}$mid-$icontype.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/${icon}${dash}$mid-$icontype.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/$path/icon/${icon}${dash}$mid-$icontype.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "containerssh" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/containerssh-icon-light.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/containerssh-icon-light.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/$path/icon/containerssh-icon-light.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "kubewarden" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$proj.icon.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$proj.icon.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$proj.icon.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "zot" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/${icon}${dash}$icontype-$mid.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/${icon}${dash}$icontype-$mid.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/${icon}${dash}$icontype-$mid.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "pyrsia" ]
   then
-    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/pyrsia/artwork/logo.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/pyrsia/artwork/logo.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/cdfoundation/artwork/former_project_logos/pyrsia/artwork/logo.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "jenkinsx" ]
   then
-    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/jenkinsx/icon/color/jenkinsx-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
+    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/jenkinsx/icon/color/jenkinsx-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 2
     cp "$HOME/dev/cdfoundation/artwork/former_project_logos/jenkinsx/icon/color/jenkinsx-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 3
     continue
   elif [ "$icon" = "aerakimesh" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/aerakimesh/icon/color/aerakimesh-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 22
+    magick "$HOME/dev/cncf/artwork/projects/aerakimesh/icon/color/aerakimesh-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 22
     cp "$HOME/dev/cncf/artwork/projects/aerakimesh/icon/color/aerakimesh-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 23
     continue
   elif [ "$icon" = "copacetic" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/copa/Icon/Color/copa-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 24
+    magick "$HOME/dev/cncf/artwork/projects/copa/Icon/Color/copa-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 24
     cp "$HOME/dev/cncf/artwork/projects/copa/Icon/Color/copa-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 25
     continue
   elif [ "$icon" = "kubeflow" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/kubeflow-icon.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 26
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/kubeflow-icon.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png"
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/kubeflow-icon.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png"
     continue
   elif [ "$icon" = "kubean" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-${icontype}light.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 28
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-${icontype}light.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 29
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-${icontype}light.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 29
     continue
   elif [ "$icon" = "opengemini" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/openGemini/icon/color/openGemini_icon_color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 30
+    magick "$HOME/dev/cncf/artwork/projects/openGemini/icon/color/openGemini_icon_color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 30
     cp "$HOME/dev/cncf/artwork/projects/openGemini/icon/color/openGemini_icon_color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 31
     continue
   elif [ "$icon" = "trestlegrc" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/oscal-compass/icon/color/oscal-compass-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 32
+    magick "$HOME/dev/cncf/artwork/projects/oscal-compass/icon/color/oscal-compass-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 32
     cp "$HOME/dev/cncf/artwork/projects/oscal-compass/icon/color/oscal-compass-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 33
     continue
   elif [ "$icon" = "kmesh" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/KMESH$dash$mid-$icontype.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 36
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/KMESH$dash$mid-$icontype.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 37
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/KMESH$dash$mid-$icontype.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 37
     continue
   elif [ "$icon" = "vscodek8stools" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/vs-code-kubernetes-tools/icon/color/kefvsc-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 38
+    magick "$HOME/dev/cncf/artwork/projects/vs-code-kubernetes-tools/icon/color/kefvsc-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 38
     cp "$HOME/dev/cncf/artwork/projects/vs-code-kubernetes-tools/icon/color/kefvsc-icon-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 39
     continue
   elif [ "$icon" = "k0s" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/k0s/icon/color/k0s-logo-2025-icon.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 40
+    magick "$HOME/dev/cncf/artwork/projects/k0s/icon/color/k0s-logo-2025-icon.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 40
     cp "$HOME/dev/cncf/artwork/projects/k0s/icon/color/k0s-logo-2025-icon.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 41
     continue
   elif [ "$icon" = "modelpack" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/modelpack/icon/color/ModelPack_Logo_Icon_Color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 42
+    magick "$HOME/dev/cncf/artwork/projects/modelpack/icon/color/ModelPack_Logo_Icon_Color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 42
     cp "$HOME/dev/cncf/artwork/projects/modelpack/icon/color/ModelPack_Logo_Icon_Color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 43
     continue
   elif [ "$icon" = "kpt" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/kpt/icon/color/kpt_icon_color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 44
+    magick "$HOME/dev/cncf/artwork/projects/kpt/icon/color/kpt_icon_color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 44
     cp "$HOME/dev/cncf/artwork/projects/kpt/icon/color/kpt_icon_color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 45
     continue
   elif [ "$icon" = "openeverest" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/openeverest/icon/light/openeverest-icon-light.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 46
+    magick "$HOME/dev/cncf/artwork/projects/openeverest/icon/light/openeverest-icon-light.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 46
     cp "$HOME/dev/cncf/artwork/projects/openeverest/icon/light/openeverest-icon-light.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 47
     continue
   elif [ "$icon" = "cartography" ]
   then
-    magick "$HOME/dev/cncf/artwork/projects/cartography/icon/color/cartography-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 48
+    magick "$HOME/dev/cncf/artwork/projects/cartography/icon/color/cartography-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 48
     cp "$HOME/dev/cncf/artwork/projects/cartography/stacked/color/cartography-stacked-color.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 49
     continue
   elif ( [ "$icon" = "kanister" ] || [ "$icon" = "kubeclipper" ] )
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/stacked/$icontype/$icon-stacked-$icontype.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 50
+    magick "$HOME/dev/$iconorg/artwork/$path/stacked/$icontype/$icon-stacked-$icontype.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 50
     cp "$HOME/dev/$iconorg/artwork/$path/stacked/$icontype/$icon-stacked-$icontype.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 51
     continue
   elif [ "$icon" = "lima" ]
   then
-    magick "$HOME/dev/$iconorg/artwork/$path/horizontal/$icontype/$icon-horizontal-$icontype.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 52
+    magick "$HOME/dev/$iconorg/artwork/$path/horizontal/$icontype/$icon-horizontal-$icontype.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 52
     cp "$HOME/dev/$iconorg/artwork/$path/horizontal/$icontype/$icon-horizontal-$icontype.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 53
     continue
   fi
   # All others
   cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.svg" "/var/www/html/img/$proj-icon-color.svg" || exit 26
   # Allow fail falling back to CNCF icon
-  magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png"
+  magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png"
   result=$?
   if [ ! "$result" = "0" ]
   then
     echo "WARNING: $HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.svg failed, falling back to CNCF"
-    magick "$HOME/dev/cncf/artwork/other/cncf/icon/color/cncf-icon-color.png" -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 27
+    magick "$HOME/dev/cncf/artwork/other/cncf/icon/color/cncf-icon-color.png" -strip -resize 80x80 "/var/www/html/img/$proj-icon-color.png" || exit 27
   fi
 done
 
@@ -419,21 +419,21 @@ done
 # Special OCI case (not a CNCF project)
 if [[ $all = *"opencontainers"* ]]
 then
-  magick ./images/OCI.png -resize 80x80 /var/www/html/img/opencontainers-icon-color.png || exit 4
+  magick ./images/OCI.png -strip -resize 80x80 /var/www/html/img/opencontainers-icon-color.png || exit 4
   cp ./images/OCI.svg /var/www/html/img/opencontainers-icon-color.svg || exit 5
 fi
 
 # Special Presto DB case (not a CNCF project)
 if [[ $all = *"prestodb"* ]]
 then
-  magick ./images/presto-logo-stacked.png -resize 80x80 /var/www/html/img/prestodb-icon-color.png || exit 6
+  magick ./images/presto-logo-stacked.png -strip -resize 80x80 /var/www/html/img/prestodb-icon-color.png || exit 6
   cp ./images/presto-logo-stacked.svg /var/www/html/img/prestodb-icon-color.svg || exit 7
 fi
 
 # Special Godon Engine case (not a CNCF project)
 if [[ $all = *"godotengine"* ]]
 then
-  magick ./images/godotengine-logo-stacked.png -resize 80x80 /var/www/html/img/godotengine-icon-color.png || exit 8
+  magick ./images/godotengine-logo-stacked.png -strip -resize 80x80 /var/www/html/img/godotengine-icon-color.png || exit 8
   cp ./images/godotengine-logo-stacked.svg /var/www/html/img/godotengine-icon-color.svg || exit 9
 fi
 

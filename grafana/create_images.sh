@@ -251,167 +251,167 @@ do
   if [ "$icon" = "servicemeshperformance" ]
   then
     cp "$HOME/dev/cncf/artwork/archived/servicemeshperformance/icon/smp-light.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/cncf/artwork/archived/servicemeshperformance/icon/smp-light.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/cncf/artwork/archived/servicemeshperformance/icon/smp-light.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "meshery" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/meshery/icon/meshery-logo-light.svg" "grafana/img/$suff.svg" || exit 15
-    magick "$HOME/dev/cncf/artwork/projects/meshery/icon/meshery-logo-light.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 14
+    magick "$HOME/dev/cncf/artwork/projects/meshery/icon/meshery-logo-light.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 14
     continue
   elif [ "$icon" = "wasmcloud" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/wasmcloud/icon/color/wasmcloud.icon_green.svg" "grafana/img/$suff.svg" || exit 15
-    magick "$HOME/dev/cncf/artwork/projects/wasmcloud/icon/color/wasmcloud.icon_green.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 14
+    magick "$HOME/dev/cncf/artwork/projects/wasmcloud/icon/color/wasmcloud.icon_green.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 14
     continue
   elif [ "$icon" = "k8up" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/k8up/icon/k8up-icon-color.svg" "grafana/img/$suff.svg" || exit 17
-    magick "$HOME/dev/cncf/artwork/projects/k8up/icon/k8up-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 16
+    magick "$HOME/dev/cncf/artwork/projects/k8up/icon/k8up-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 16
     continue
   elif [ "$icon" = "openclustermanagement" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/open-cluster-management/icon/color/ocm-icon-color.svg" "grafana/img/$suff.svg" || exit 19
-    magick "$HOME/dev/cncf/artwork/projects/open-cluster-management/icon/color/ocm-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 18
+    magick "$HOME/dev/cncf/artwork/projects/open-cluster-management/icon/color/ocm-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 18
     continue
   elif [ "$icon" = "cilium" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/cilium/icon/color/cilium_icon-color.svg" "grafana/img/$suff.svg" || exit 21
-    magick "$HOME/dev/cncf/artwork/projects/cilium/icon/color/cilium_icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 20
+    magick "$HOME/dev/cncf/artwork/projects/cilium/icon/color/cilium_icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 20
     continue
   elif [ "$icon" = "oras" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/oras/horizontal/color/oras-horizontal-color.svg" "grafana/img/$suff.svg" || exit 25
-    magick "$HOME/dev/cncf/artwork/projects/oras/horizontal/color/oras-horizontal-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 24
+    magick "$HOME/dev/cncf/artwork/projects/oras/horizontal/color/oras-horizontal-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 24
     continue
   elif [ "$icon" = "fabedge" ]
   then
     cp "$HOME/dev/cncf/artwork/archived/fabedge/icon/color/fabedge-color.svg" "grafana/img/$suff.svg" || exit 21
-    magick "$HOME/dev/cncf/artwork/archived/fabedge/icon/color/fabedge-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 20
+    magick "$HOME/dev/cncf/artwork/archived/fabedge/icon/color/fabedge-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 20
     continue
   elif [ "$icon" = "opencost" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/Opencost_Icon_Color.svg" "grafana/img/$suff.svg" || exit 3
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/Opencost_Icon_Color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/Opencost_Icon_Color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 2
     continue
   elif [ "$icon" = "curve" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/curve_icon_color.svg" "grafana/img/$suff.svg" || exit 3
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/curve_icon_color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/curve_icon_color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 2
     continue
   elif [ "$icon" = "externalsecretsoperator" ]
   then
     cp "$HOME/dev/$iconorg/artwork/projects/external-secrets-operator/icon/$icontype/eso-icon-color.svg" "grafana/img/$suff.svg" || exit 3
-    magick "$HOME/dev/$iconorg/artwork/projects/external-secrets-operator/icon/$icontype/eso-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 2
+    magick "$HOME/dev/$iconorg/artwork/projects/external-secrets-operator/icon/$icontype/eso-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 2
     continue
   elif [ "$icon" = "hexa" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icon$dash$mid-$icontype.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icon$dash$mid-$icontype.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icon$dash$mid-$icontype.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "containerssh" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/containerssh-icon-light.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/containerssh-icon-light.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/containerssh-icon-light.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "kubewarden" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$proj.icon.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$proj.icon.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$proj.icon.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "zot" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$icontype-$mid.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$icontype-$mid.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$icontype-$mid.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "pyrsia" ]
   then
     cp "$HOME/dev/cdfoundation/artwork/former_project_logos/pyrsia/artwork/logo.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/pyrsia/artwork/logo.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/pyrsia/artwork/logo.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "jenkinsx" ]
   then
     cp "$HOME/dev/cdfoundation/artwork/former_project_logos/jenkinsx/icon/color/jenkinsx-icon-color.svg" "grafana/img/$suff.svg" || exit 2
-    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/jenkinsx/icon/color/jenkinsx-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+    magick "$HOME/dev/cdfoundation/artwork/former_project_logos/jenkinsx/icon/color/jenkinsx-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
     continue
   elif [ "$icon" = "aerakimesh" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/aerakimesh/icon/color/aerakimesh-icon-color.svg" "grafana/img/$suff.svg" || exit 21
-    magick "$HOME/dev/cncf/artwork/projects/aerakimesh/icon/color/aerakimesh-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 20
+    magick "$HOME/dev/cncf/artwork/projects/aerakimesh/icon/color/aerakimesh-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 20
     continue
   elif [ "$icon" = "copacetic" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/copa/Icon/Color/copa-icon-color.svg" "grafana/img/$suff.svg" || exit 23
-    magick "$HOME/dev/cncf/artwork/projects/copa/Icon/Color/copa-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 22
+    magick "$HOME/dev/cncf/artwork/projects/copa/Icon/Color/copa-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 22
     continue
   elif [ "$icon" = "kubeflow" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/kubeflow-icon.svg" "grafana/img/$suff.svg" || exit 25
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/kubeflow-icon.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 24
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/kubeflow-icon.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 24
     continue
   elif [ "$icon" = "kubean" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-${icontype}light.svg" "grafana/img/$suff.svg" || exit 27
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-${icontype}light.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 28
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-${icontype}light.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 28
     continue
   elif [ "$icon" = "opengemini" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/openGemini/icon/color/openGemini_icon_color.svg" "grafana/img/$suff.svg" || exit 29
-    magick "$HOME/dev/cncf/artwork/projects/openGemini/icon/color/openGemini_icon_color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 30
+    magick "$HOME/dev/cncf/artwork/projects/openGemini/icon/color/openGemini_icon_color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 30
     continue
   elif [ "$icon" = "trestlegrc" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/oscal-compass/icon/color/oscal-compass-color.svg" "grafana/img/$suff.svg" || exit 31
-    magick "$HOME/dev/cncf/artwork/projects/oscal-compass/icon/color/oscal-compass-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 32
+    magick "$HOME/dev/cncf/artwork/projects/oscal-compass/icon/color/oscal-compass-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 32
     continue
   elif [ "$icon" = "kmesh" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/KMESH$dash$mid-$icontype.svg" "grafana/img/$suff.svg" || exit 37
-    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/KMESH$dash$mid-$icontype.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 38
+    magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/KMESH$dash$mid-$icontype.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 38
     continue
   elif [ "$icon" = "vscodek8stools" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/vs-code-kubernetes-tools/icon/color/kefvsc-icon-color.svg" "grafana/img/$suff.svg" || exit 39
-    magick "$HOME/dev/cncf/artwork/projects/vs-code-kubernetes-tools/icon/color/kefvsc-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 40
+    magick "$HOME/dev/cncf/artwork/projects/vs-code-kubernetes-tools/icon/color/kefvsc-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 40
     continue
   elif [ "$icon" = "k0s" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/k0s/icon/color/k0s-logo-2025-icon.svg" "grafana/img/$suff.svg" || exit 41
-    magick "$HOME/dev/cncf/artwork/projects/k0s/icon/color/k0s-logo-2025-icon.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 42
+    magick "$HOME/dev/cncf/artwork/projects/k0s/icon/color/k0s-logo-2025-icon.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 42
     continue
   elif [ "$icon" = "modelpack" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/modelpack/icon/color/ModelPack_Logo_Icon_Color.svg" "grafana/img/$suff.svg" || exit 43
-    magick "$HOME/dev/cncf/artwork/projects/modelpack/icon/color/ModelPack_Logo_Icon_Color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 44
+    magick "$HOME/dev/cncf/artwork/projects/modelpack/icon/color/ModelPack_Logo_Icon_Color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 44
     continue
   elif [ "$icon" = "kpt" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/kpt/icon/color/kpt_icon_color.svg" "grafana/img/$suff.svg" || exit 45
-    magick "$HOME/dev/cncf/artwork/projects/kpt/icon/color/kpt_icon_color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 46
+    magick "$HOME/dev/cncf/artwork/projects/kpt/icon/color/kpt_icon_color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 46
     continue
   elif [ "$icon" = "openeverest" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/openeverest/icon/light/openeverest-icon-light.svg" "grafana/img/$suff.svg" || exit 47
-    magick "$HOME/dev/cncf/artwork/projects/openeverest/icon/light/openeverest-icon-light.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 48
+    magick "$HOME/dev/cncf/artwork/projects/openeverest/icon/light/openeverest-icon-light.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 48
     continue
   elif [ "$icon" = "cartography" ]
   then
     cp "$HOME/dev/cncf/artwork/projects/cartography/stacked/color/cartography-stacked-color.svg" "grafana/img/$suff.svg" || exit 49
-    magick "$HOME/dev/cncf/artwork/projects/cartography/icon/color/cartography-icon-color.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 50
+    magick "$HOME/dev/cncf/artwork/projects/cartography/icon/color/cartography-icon-color.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 50
     continue
   elif ( [ "$icon" = "kanister" ] || [ "$icon" = "kubeclipper" ] )
   then
     cp "$HOME/dev/$iconorg/artwork/$path/stacked/$icontype/$icon-stacked-$icontype.svg" "grafana/img/$suff.svg" || exit 51
-    magick "$HOME/dev/$iconorg/artwork/$path/stacked/$icontype/$icon-stacked-$icontype.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 52
+    magick "$HOME/dev/$iconorg/artwork/$path/stacked/$icontype/$icon-stacked-$icontype.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 52
     continue
   elif [ "$icon" = "lima" ]
   then
     cp "$HOME/dev/$iconorg/artwork/$path/horizontal/$icontype/$icon-horizontal-$icontype.svg" "grafana/img/$suff.svg" || exit 53
-    magick "$HOME/dev/$iconorg/artwork/$path/horizontal/$icontype/$icon-horizontal-$icontype.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 54
+    magick "$HOME/dev/$iconorg/artwork/$path/horizontal/$icontype/$icon-horizontal-$icontype.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 54
     continue
   fi
   # echo "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.svg"
   cp "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.svg" "grafana/img/$suff.svg" || exit 2
-  magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.png" -resize 32x32 "grafana/img/${suff}32.png" || exit 3
+  magick "$HOME/dev/$iconorg/artwork/$path/icon/$icontype/$icon$dash$mid-$icontype.png" -strip -resize 32x32 "grafana/img/${suff}32.png" || exit 3
 done
 
 # Special cases
@@ -419,21 +419,21 @@ done
 if [[ $all = *"opencontainers"* ]]
 then
   cp images/OCI.svg grafana/img/opencontainers.svg || exit 4
-  magick images/OCI.png -resize 32x32 grafana/img/opencontainers32.png || exit 5
+  magick images/OCI.png -strip -resize 32x32 grafana/img/opencontainers32.png || exit 5
 fi
 
 # Special Presto DB case (not a CNCF project)
 if [[ $all = *"prestodb"* ]]
 then
   cp images/presto-logo-stacked.svg grafana/img/prestodb.svg || exit 6
-  magick images/presto-logo-stacked.png -resize 32x32 grafana/img/prestodb32.png || exit 7
+  magick images/presto-logo-stacked.png -strip -resize 32x32 grafana/img/prestodb32.png || exit 7
 fi
 
 # Special Godot Engine case (not a CNCF project)
 if [[ $all = *"godotengine"* ]]
 then
   cp images/godotengine-logo-stacked.svg grafana/img/godotengine.svg || exit 8
-  magick images/godotengine-logo-stacked.png -resize 32x32 grafana/img/godotengine32.png || exit 9
+  magick images/godotengine-logo-stacked.png -strip -resize 32x32 grafana/img/godotengine32.png || exit 9
 fi
 
 echo 'OK'
