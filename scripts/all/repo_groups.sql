@@ -478,6 +478,7 @@ where
     'k8snetworkplumbingwg/kubemacpool',
     'k8snetworkplumbingwg/multi-networkpolicy-iptables',
     'k8snetworkplumbingwg/sriov-network-operator',
+    'k8snetworkplumbingwg/ovs-cni',
     'nmstate/kubernetes-nmstate',
     'nmstate/k8s-node-net-conf',
     'nmstate/k8s-node-net-config'

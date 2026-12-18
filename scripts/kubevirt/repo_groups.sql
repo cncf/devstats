@@ -78,6 +78,7 @@ with repos as (
       -- network
       ('k8snetworkplumbingwg/kubemacpool', 'network'),
       ('k8snetworkplumbingwg/multus-dynamic-networks-controller', 'network'),
+      ('k8snetworkplumbingwg/ovs-cni', 'network'),
       ('kubevirt/cluster-network-addons-operator', 'network'),
       ('kubevirt/ipam-extensions', 'network'),
       ('kubevirt/kubevirt', 'network'),
